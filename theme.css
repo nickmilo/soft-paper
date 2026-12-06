@@ -2692,6 +2692,21 @@ body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .metadata-p
   padding: 0 2px;
   margin: 0 0 0 4px;
 }
+/* Icons inside date and date-time values (the link to the daily note, and
+   the buttons of Obsidian 1.16's date picker): the same color as the other
+   property icons, not faded */
+body .metadata-container .metadata-property-value:is([data-property-type="date"], [data-property-type="datetime"]) :is(.clickable-icon, button, [role="button"]) {
+  color: var(--icon-color);
+  opacity: 1;
+}
+body .metadata-container .metadata-property-value:is([data-property-type="date"], [data-property-type="datetime"]) svg {
+  color: var(--icon-color);
+  opacity: var(--icon-opacity);
+}
+body .metadata-container .metadata-property-value:is([data-property-type="date"], [data-property-type="datetime"]) :is(.clickable-icon, button, [role="button"]):hover svg {
+  color: var(--icon-color-hover);
+  opacity: 1;
+}
 /* Small icons inside values (date link, etc.) */
 body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .metadata-property-value {
   --icon-size: calc(var(--sp-prop-value-size) * 1.1);
