@@ -2692,6 +2692,18 @@ body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .metadata-p
   padding: 0 2px;
   margin: 0 0 0 4px;
 }
+/* Search "Match case" (Aa) and other toggles inside search boxes: gray when
+   off, accent when on. Soft Paper's faint text color is blue, so without
+   this an inactive toggle can read as switched on. */
+body .search-input-container .input-right-decorator.clickable-icon {
+  color: var(--icon-color);
+  opacity: var(--icon-opacity);
+}
+body .search-input-container .input-right-decorator.clickable-icon:is(.is-active, [aria-pressed="true"], [aria-checked="true"]) {
+  color: var(--text-accent);
+  opacity: 1;
+}
+
 /* Icons inside date and date-time values (the link to the daily note, and
    the buttons of Obsidian 1.16's date picker): the same color as the other
    property icons, not faded */
