@@ -2692,11 +2692,15 @@ body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .metadata-p
   padding: 0 2px;
   margin: 0 0 0 4px;
 }
+.theme-light { --sp-search-toggle-off: rgb(82, 82, 82); }
+.theme-dark { --sp-search-toggle-off: rgb(181, 189, 220); }
 /* Search "Match case" (Aa) and other toggles inside search boxes: gray when
    off, accent when on. Soft Paper's faint text color is blue, so without
    this an inactive toggle can read as switched on. */
 body .search-input-container .input-right-decorator.clickable-icon {
-  color: var(--icon-color);
+  --icon-color: var(--sp-search-toggle-off);
+  --icon-color-hover: var(--sp-search-toggle-off);
+  color: var(--sp-search-toggle-off);
   opacity: var(--icon-opacity);
 }
 body .search-input-container .input-right-decorator.clickable-icon:is(.is-active, [aria-pressed="true"], [aria-checked="true"]) {
